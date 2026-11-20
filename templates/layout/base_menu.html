@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>
-        {# Esse caso se repetirá em todas as páginas, mudando o titulo(palavra título inventada) #}
+        {# Esse caso se repetirá em todas as páginas, mudando o titulo (palavra título inventada) #}
         {% block titulo %}
         ✦ SoundRoom
         {% endblock %}
@@ -105,7 +105,7 @@
 
     <main class="container py-5">
       {% for tipo, mensagem in get_flashed_messages(with_categories=true) %}
-    <div class="alert alert-{{ tipo }} alert-dismissible fade show" role="alert">
+    <div class="alert alert-{{ listar_perfis }} alert-dismissible fade show" role="alert">
       {{ mensagem }}
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
     </div>

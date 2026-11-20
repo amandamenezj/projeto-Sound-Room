@@ -1,10 +1,12 @@
 import os
 
 from dotenv import load_dotenv
-from flask import Flask, redirect, render_template, url_for, request
+from flask import Flask, redirect, render_template, url_for, request, flash
 from flask_wtf.csrf import CSRFProtect
 
-from db import execute_one
+from db import execute_one, execute_query, execute_insert
+
+from mysql.connector import Error
 
 load_dotenv()
 
@@ -85,18 +87,40 @@ def inserir_musica():
 # PERFIS
 # ==============================================================================
 
-@app.route('/perfis/listar', methods=['GET', 'POST'])
-def listar_perfil():
+@app.route('/perfis')
+def listar_perfis():
+    perfis = execute_query(
+        'SELECT id_perfil, nome, descricao, criado_em FROM perfis ORDER BY nome',
+        fetch=True
+    )
+
+    return render_template('perfis/perfil-listar.html', perfis=perfis)
+
+
+@app.route('/perfis/inserir', methods=['GET', 'POST'])
+def inserir_perfil():
+    nome = ''
+    descricao = ''
 
     if request.method == 'POST':
-        redirect(url_for(listar_perfil))
+        nome = request.form.get('nome').strip()
+        descricao = request.form.get('descricao').strip()
 
-    return render_template('perfis/perfil-listar.html')
+        try:
+            novo_id = execute_insert(
+                'INSERT INTO perfis (nome, descricao) VALUES (%s,%s)',
+                (nome, descricao)
+            )
+            flash(f'Perfil {nome} cadastro com ID: (novo_id)','success')
+            return redirect(url_for('listar_perfis'))
+        except Error as erro:
+            if erro.errno == 1062:
+                flash('Já existe um perfil com este nome', 'danger')
+            else:
+                raise
 
 
-@app.route('/perfis/inserir')
-def inserir_perfil():
-    return render_template('perfis/perfil-form.html')
+    return render_template('perfis/perfil-form.html', nome=nome, descricao=descricao)
 
 
 
