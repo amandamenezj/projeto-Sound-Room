@@ -111,7 +111,7 @@ def inserir_perfil():
                 'INSERT INTO perfis (nome, descricao) VALUES (%s,%s)',
                 (nome, descricao)
             )
-            flash(f'Perfil {nome} cadastro com ID: (novo_id)','success')
+            flash(f'Perfil {nome} cadastro com ID: {novo_id}','success')
             return redirect(url_for('listar_perfis'))
         except Error as erro:
             if erro.errno == 1062:
