@@ -183,6 +183,21 @@
             </ul>
           </li>
 
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle {{ 'ativo' if request.endpoint in ('listar_usuarios', 'inserir_usuario') }}"
+              href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-people me-1"></i> Perfis
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item {{ 'ativo' if request.endpoint == 'listar_usuarios' }}"
+                  href="{{ url_for('listar_perfis') }}"><i class="bi bi-list-ul me-2"></i>Listar Perfis</a></li>
+              <li><a class="dropdown-item {{ 'ativo' if request.endpoint == 'inserir_usuario' }}"
+                  href="{{ url_for('inserir_perfil') }}"><i class="bi bi-person-plus me-2"></i>Cadastrar Perfis</a>
+              </li>
+            </ul>
+          </li>
+
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle {{ 'ativo' if request.endpoint in ('listar_artistas', 'inserir_artista') }}"
               href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
